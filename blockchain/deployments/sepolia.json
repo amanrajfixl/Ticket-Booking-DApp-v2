@@ -1,0 +1,8 @@
+{
+  "network": "sepolia",
+  "deployer": "0x541C2a4304dB6015E8B3740150Eacab7B1486F95",
+  "EventDeployer": "0x4FDA7E7419b66f9876Bb53fbCa6AC44109801996",
+  "EventFactory": "0x05126EfdDF02325f0e2291D281A390c53Ba61A0E",
+  "AuctionHouse": "0x2Ca92C2DB08b6b71611638ceB0785Ed5851314a1",
+  "timestamp": "2025-10-25T05:12:12.147Z"
+}
