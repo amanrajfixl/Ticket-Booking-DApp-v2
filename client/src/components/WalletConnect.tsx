@@ -1,6 +1,39 @@
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useAccount } from "wagmi";
+import { useAuthStore } from "@/store/authStore";
+import { useEffect, useRef } from "react";
 
 export function WalletConnect() {
+  const { address, isConnected } = useAccount();
+  const { isAuthenticated, authenticateWallet, logout, fetchMe, token } = useAuthStore();
+  const hasAttemptedAuth = useRef(false);
+
+  // Restore session on mount if token exists
+  useEffect(() => {
+    if (token && !isAuthenticated && !hasAttemptedAuth.current) {
+      hasAttemptedAuth.current = true;
+      fetchMe();
+    }
+  }, [token, isAuthenticated, fetchMe]);
+
+  // Authenticate when wallet connects
+  useEffect(() => {
+    if (isConnected && address && !isAuthenticated && !hasAttemptedAuth.current) {
+      hasAttemptedAuth.current = true;
+      authenticateWallet(address).catch(() => {
+        hasAttemptedAuth.current = false;
+      });
+    }
+  }, [isConnected, address, isAuthenticated, authenticateWallet]);
+
+  // Logout when wallet disconnects
+  useEffect(() => {
+    if (!isConnected && isAuthenticated) {
+      logout();
+      hasAttemptedAuth.current = false;
+    }
+  }, [isConnected, isAuthenticated, logout]);
+
   return (
     <ConnectButton.Custom>
       {({

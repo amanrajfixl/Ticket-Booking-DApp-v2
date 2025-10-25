@@ -101,6 +101,8 @@
   }
 }
 
+
+
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;
@@ -112,3 +114,58 @@
   }
 }
 
+@layer utilities {
+  @keyframes borderGlowMove {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .card-glass-border {
+    position: relative;
+   
+    border-radius: var(--radius-lg);
+    background: transparent;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .card-glass-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    /* thickness of the animated border */
+    background: linear-gradient(270deg, red, blue, yellow, red);
+    background-size: 300% 300%;
+    animation: borderGlowMove 8s linear infinite;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .card-glass-border img {
+    display: block;
+    border-radius: inherit;
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 1;
+  }
+}

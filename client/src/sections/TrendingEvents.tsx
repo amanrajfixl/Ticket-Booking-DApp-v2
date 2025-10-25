@@ -122,7 +122,7 @@ export function TrendingEvents() {
         <div
           ref={scrollContainerRef}
           onScroll={checkScroll}
-          className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide scroll-smooth pb-4"
+          className="flex gap-4  md:gap-6 overflow-x-auto scrollbar-hide scroll-smooth pb-4"
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none",
@@ -132,11 +132,11 @@ export function TrendingEvents() {
             <Link
               key={event.id}
               to={`/events/${event.id}`}
-              className="group flex-shrink-0 w-[280px] md:w-[320px]"
+              className="group  flex-shrink-0 w-[280px] md:w-[320px]"
             >
-              <div className="relative rounded-xl overflow-hidden bg-card border border-border/40 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10">
+              <div className="relative rounded-xl card-glass-border  overflow-hidden bg-card border border-border/40 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10">
                 {/* Image */}
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative  aspect-[16/10] overflow-hidden">
                   <img
                     src={event.image}
                     alt={event.title}
